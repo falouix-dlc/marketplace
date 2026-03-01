@@ -1,0 +1,30 @@
+{
+  "name": "marketplace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:backend": "docker-compose up backend postgres",
+    "dev:web": "cd apps/web && npm start",
+    "dev:mobile": "cd apps/mobile && npm start",
+    "dev": "concurrently \"docker-compose up backend postgres\" \"cd apps/web && npm start\"",
+    "build:web": "cd apps/web && npm run build",
+    "build:mobile": "cd apps/mobile && npm run build",
+    "prisma:generate": "docker-compose exec backend npx prisma generate",
+    "prisma:migrate": "docker-compose exec backend npx prisma migrate dev",
+    "prisma:studio": "docker-compose exec backend npx prisma studio",
+    "install:web": "cd apps/web && npm install",
+    "install:mobile": "cd apps/mobile && npm install"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.13.5",
+    "crypto-js": "^4.2.0"
+  }
+}
